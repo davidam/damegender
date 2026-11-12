@@ -31,18 +31,29 @@ g = Gender()
 
 parser = argparse.ArgumentParser()
 parser.add_argument('corpus', default="es",
-                    choices=['ar', 'at', 'au', 'be', 'ca', 'ch',
-                             'cn', 'de', 'dk', 'es', 'fi',
-                             'fr', 'gb', 'ie', 'is', 'it',
+                    choices=['ad', 'ae', 'af', 'ag', 'al', 'am', 'ao',
+                             'ar', 'at', 'au', 'az',
+                             'ba', 'bb', 'bd', 'be', 'bf', 'bg', 'bh',
+                             'bi', 'bj', 'bn', 'bo', 'br', 'bs', 'bt',
+                             'bw', 'by', 'bz',
+                             'ca', 'cd', 'cf', 'cg', 'ch', 'ci', 'cl',
+                             'cm', 'cn', 'co', 'cr', 'cu', 'cv', 'cy',
+                             'cz',
+                             'de', 'dj', 'dk', 'dm', 'do', 'dz',
+                             'ec', 'ee', 'eg', 'er', 'es', 'et',
+                             'fi', 'fj', 'fr', 'gb', 'ie', 'is', 'it',
                              'no', 'nz', 'mx', 'pt', 'ru_en', 'se',
                              'si', 'uy', 'us',
                               # GENERAL
                              'namdict', 'inter', 'all',
                               # LANGUAGES
-                             'english', 'finnish', 'french',
-                             'portuguese', 'spanish'])
+                              'arabic', 'english', 'finnish', 'french',
+                              'german', 'portuguese', 'spanish'])
 
 args = parser.parse_args()
+
+
+
 # LETTER A
 print("---------------------------------------------------------------")
 females = 0
