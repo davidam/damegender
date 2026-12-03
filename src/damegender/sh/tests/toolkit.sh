@@ -86,7 +86,7 @@ if [ $? -eq 0 ]; then
 	echo -e  "newspaper2gender test is ${GREEN}ok${NC}"
     fi
 
-    python3 newspaper2gender.py https://elpais.com/espana/catalunya/2021-11-23/el-presupuesto-de-cataluna-rompe-la-unidad-del-bloque-independentista.html --total=es > files/tests/newspaper2gender.es-$(date "+%Y-%m-%d-%H").txt
+    python3 newspaper2gender.py https://www.eldiario.es/euskadi/eh-bildu-quiere-mantener-bloque-investidura-busca-aglutinar-izquierdas-fuerzas-soberanistas_1_13711958.html --total=es > files/tests/newspaper2gender.es-$(date "+%Y-%m-%d-%H").txt
 
     if ! diff files/tests/newspaper2gender.es-$(date "+%Y-%m-%d-%H").txt files/tests/newspaper2gender.es.txt >/dev/null 2>&1
     then
