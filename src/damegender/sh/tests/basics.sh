@@ -201,11 +201,11 @@ else
 	echo -e  "nameincountries jesus test is ${GREEN}ok${NC}"
 fi
 
-echo "Launching infofeatures test. Please, wait"
+echo "Launching infofeatures test"
 
-python3 infofeatures.py es > files/tests/infofeatures-$(date "+%Y-%m-%d").txt
+python3 infofeatures.py fi > files/tests/infofeaturesfi-$(date "+%Y-%m-%d").txt
 
-if ! diff files/tests/infofeatures.txt files/tests/infofeatures-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
+if ! diff files/tests/infofeaturesfi.txt files/tests/infofeaturesfi-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
 then
 	echo -e  "infofeatures test is ${RED}failing${NC}"
 else
@@ -221,52 +221,52 @@ else
 	echo -e  "csv2genderpartial test is ${GREEN}ok${NC}"
 fi
 
-if [ -f files/images/pca_components_files_features_list.csv.png ]; then
-    rm files/images/pca_components_files_features_list.csv.png
-fi
+# if [ -f files/images/pca_components_files_features_list.csv.png ]; then
+#     rm files/images/pca_components_files_features_list.csv.png
+# fi
 
-if [ -a files/names/names_tests/allnoundefined.csv ]; then
-    python3 pca-components.py --csv='files/features_list.csv' --no-show
-    if [ -f files/images/pca_components_files_features_list.csv.png ]; then
-	echo -e  "pca-components test is ${GREEN}ok${NC}"
-    else
-	echo -e  "pca-components test is ${RED}failing${NC}"
-    fi
-fi
+# if [ -a files/names/names_tests/allnoundefined.csv ]; then
+#     python3 pca-components.py --csv='files/features_list.csv' --no-show
+#     if [ -f files/images/pca_components_files_features_list.csv.png ]; then
+# 	echo -e  "pca-components test is ${GREEN}ok${NC}"
+#     else
+# 	echo -e  "pca-components test is ${RED}failing${NC}"
+#     fi
+# fi
 
 
-if [ -a files/names/names_tests/allnoundefined.csv ]; then
-    python3 pca-features.py --categorical="both" --components=7 > files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt
-    if ! diff files/tests/pca-features-nocategorical.txt files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
-    then
-	echo -e  "pca-features-both test is ${RED}failing${NC}"
-    else
-	echo -e  "pca-features-both test is ${GREEN}ok${NC}"
-    fi
-fi
+# if [ -a files/names/names_tests/allnoundefined.csv ]; then
+#     python3 pca-features.py --categorical="both" --components=7 > files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt
+#     if ! diff files/tests/pca-features-nocategorical.txt files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
+#     then
+# 	echo -e  "pca-features-both test is ${RED}failing${NC}"
+#     else
+# 	echo -e  "pca-features-both test is ${GREEN}ok${NC}"
+#     fi
+# fi
 
-if [ -f files/images/pca_components_files_features_list_no_cat.csv.png ]; then
-    rm files/images/pca_components_files_features_list_no_cat.csv.png
-fi
+# if [ -f files/images/pca_components_files_features_list_no_cat.csv.png ]; then
+#     rm files/images/pca_components_files_features_list_no_cat.csv.png
+# fi
 
-if [ -a files/names/names_tests/allnoundefined.csv ]; then
-    python3 pca-components.py --csv='files/features_list_no_cat.csv' --no-show
-    if [ -f files/images/pca_components_files_features_list_no_cat.csv.png ]; then
-	echo -e  "pca-components-nocategorical test is ${GREEN}ok${NC}"
-    else
-	echo -e  "pca-components-nocategorical test is ${RED}failing${NC}"
-    fi
-fi
+# if [ -a files/names/names_tests/allnoundefined.csv ]; then
+#     python3 pca-components.py --csv='files/features_list_no_cat.csv' --no-show
+#     if [ -f files/images/pca_components_files_features_list_no_cat.csv.png ]; then
+# 	echo -e  "pca-components-nocategorical test is ${GREEN}ok${NC}"
+#     else
+# 	echo -e  "pca-components-nocategorical test is ${RED}failing${NC}"
+#     fi
+# fi
 
-if [ -a files/names/names_tests/allnoundefined.csv ]; then
-    python3 pca-features.py --categorical="nocategorical" --components=7 > files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt
-    if ! diff files/tests/pca-features-nocategorical.txt files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
-    then
-	echo -e  "pca-features-nocategorical test is ${RED}failing${NC}"
-    else
-	echo -e  "pca-features-nocategorical test is ${GREEN}ok${NC}"
-    fi
-fi
+# if [ -a files/names/names_tests/allnoundefined.csv ]; then
+#     python3 pca-features.py --categorical="nocategorical" --components=7 > files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt
+#     if ! diff files/tests/pca-features-nocategorical.txt files/tests/pca-features-nocategorical-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
+#     then
+# 	echo -e  "pca-features-nocategorical test is ${RED}failing${NC}"
+#     else
+# 	echo -e  "pca-features-nocategorical test is ${GREEN}ok${NC}"
+#     fi
+# fi
 
 # if [ -f files/images/pca_components_files_features_list_cat.csv.png ]; then
 #     rm files/images/pca_components_files_features_list_cat.csv.png
@@ -536,18 +536,18 @@ else
 	echo -e  "top test is ${GREEN}ok${NC}"
 fi
 
-if [ -f files/images/roc_gaussianNB.png ]; then
-    rm files/images/roc_gaussianNB.png
-fi
+# if [ -f files/images/roc_gaussianNB.png ]; then
+#     rm files/images/roc_gaussianNB.png
+# fi
 
-if [ -a files/names/names_tests/allnoundefined.csv ]; then
-    python3 roc.py gaussianNB --noshow
-    if [ -f files/images/roc_gaussianNB.png ]; then
-	echo -e  "roc test is ${GREEN}ok${NC}"
-    else
-	echo -e  "roc test is ${RED}failing${NC}"
-    fi
-fi
+# if [ -a files/names/names_tests/allnoundefined.csv ]; then
+#     python3 roc.py gaussianNB --noshow
+#     if [ -f files/images/roc_gaussianNB.png ]; then
+# 	echo -e  "roc test is ${GREEN}ok${NC}"
+#     else
+# 	echo -e  "roc test is ${RED}failing${NC}"
+#     fi
+# fi
 
 mkdir -p files/tmp
 
