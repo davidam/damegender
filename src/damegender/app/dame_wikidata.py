@@ -23,8 +23,18 @@
 # the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
 # Boston, MA 02110-1301 USA,
 
+import sys
+from SPARQLWrapper import SPARQLWrapper, JSON
 
 class DameWikidata():
+
+    def get_results(self, endpoint_url, query):
+        user_agent = "WDQS-example Python/%s.%s" % (sys.version_info[0], sys.version_info[1])
+        sparql = SPARQLWrapper(endpoint_url, agent=user_agent)
+        sparql.setQuery(query)
+        sparql.setReturnFormat(JSON)
+        return sparql.query().convert()
+
 
     def dicc_countries(self):
         # dictionary about wikidata codes and iso codes
