@@ -25,13 +25,6 @@ import re
 import argparse
 from app.dame_wikidata import DameWikidata
 from app.dame_utils import DameUtils
-try:
-    import requests
-except:
-    print("module 'requests' is not installed")
-    print("try:")
-    print("$ pip3 install 'requests'")
-    exit()    
 
 
 du = DameUtils()
@@ -46,23 +39,23 @@ parser.add_argument('--total', default="us",
 parser.add_argument('--outcsv', default="names.csv")
 args = parser.parse_args()
 
-url = 'https://query.wikidata.org/sparql'
+endpoint_url = 'https://query.wikidata.org/sparql'
 
-if du.check_connection(url,timeout=25):
-    male = False
-    female = False
-    if (args.gender == "female"):
-        female = True
-    elif (args.gender == "male"):
-        male = True
+# if du.check_connection(url,timeout=25):
+male = False
+female = False
+if (args.gender == "female"):
+    female = True
+elif (args.gender == "male"):
+    male = True
 
-    if female:
-        gender = "    ?person wdt:P21 wd:Q6581072 . "
-    elif male:
-        gender = "    ?person wdt:P21 wd:Q6581097 . "
+if female:
+    gender = "    ?person wdt:P21 wd:Q6581072 . "
+elif male:
+    gender = "    ?person wdt:P21 wd:Q6581097 . "
 
 
-    query2 = """
+query = """
 SELECT ?name ?nameLabel ?count
 WITH {
   SELECT ?name (count(?person) AS ?count)
@@ -80,37 +73,37 @@ WHERE {
 }
 ORDER BY DESC(?count)
 """
-    r = requests.get(url, params={'format': 'json', 'query': query2})
-    data = r.json()
 
-    print("Dumping to %s" % args.outcsv)
+results = dw.get_results(endpoint_url, query)
 
-    dicc = {}
-    for d in data["results"]["bindings"]:
-        # names as Q010234 is a wikidata identifier not a name
-        match1 = re.search(r'(Q[0-9]*)', d['nameLabel']['value'])
-        # names as J. is an intial of name and not a name
-        match2 = re.search(r'(^[A-Z]\.\,*)', d['nameLabel']['value'])
-        # some names as Yelena/Elena must splitted in two names
-        match3 = re.search(r'(.*)\/(.*)', d['nameLabel']['value'])
-        if (not (match1) and not (match2)):
-            if match3:
-                try:
-                    key = du.drop_white_space_around(match3.group(1))
-                    dicc[key] = dicc[key] + d['count']['value']
-                except KeyError:
-                    dicc[key] = d['count']['value']
+print("Dumping results to %s" % args.outcsv)
 
-                try:
-                    key = du.drop_white_space_around(match3.group(2))
-                    dicc[key] = dicc[key] + d['count']['value']
-                except KeyError:
-                    dicc[key] = d['count']['value']
-            else:
-                dicc[d['nameLabel']['value']] = d['count']['value']
+dicc_result = {}
+for d in results["results"]["bindings"]:
+    # names as Q010234 is a wikidata identifier not a name
+    match1 = re.search(r'(Q[0-9]*)', d['nameLabel']['value'])
+    # names as J. is an initial of a name and not a name
+    match2 = re.search(r'(^[A-Z]\.\,*)', d['nameLabel']['value'])
+    # some names as Yelena/Elena must splitted in two names
+    match3 = re.search(r'(.*)\/(.*)', d['nameLabel']['value'])
+    if (not (match1) and not (match2)):
+        if match3:
+            try:
+                key = du.drop_white_space_around(match3.group(1))
+                dicc_result[key] = dicc_result[key] + d['count']['value']
+            except KeyError:
+                dicc_result[key] = d['count']['value']
 
-    l = sorted(dicc.items(), reverse=False)
-    dicc_sorted = {}
+            try:
+                key = du.drop_white_space_around(match3.group(2))
+                dicc_result[key] = dicc_result[key] + d['count']['value']
+            except KeyError:
+                dicc_result[key] = d['count']['value']
+        else:
+            dicc_result[d['nameLabel']['value']] = d['count']['value']
+
+    l = sorted(dicc_result.items(), reverse=False)
+    dicc_result_sorted = {}
     for name, count in l:
-        dicc_sorted[name] = count
-    du.diccnames2csvfile(dicc_sorted, args.outcsv)
+        dicc_result_sorted[name] = count
+    du.diccnames2csvfile(dicc_result_sorted, args.outcsv)
