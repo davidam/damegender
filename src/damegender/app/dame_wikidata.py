@@ -219,7 +219,7 @@ class DameWikidata():
                 "tz": "Q924",
                 "ua": "Q212",
                 "ug": "Q1036",
-                "us": "Q35657",
+                "us": "Q30",
                 "uy": "Q77",
                 "uz": "Q265",
                 "va": "Q237",
