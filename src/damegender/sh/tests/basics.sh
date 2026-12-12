@@ -203,9 +203,9 @@ fi
 
 echo "Launching infofeatures test"
 
-python3 infofeatures.py fi > files/tests/infofeaturesfi-$(date "+%Y-%m-%d").txt
+python3 infofeatures.py ad > files/tests/infofeaturesad-$(date "+%Y-%m-%d").txt
 
-if ! diff files/tests/infofeaturesfi.txt files/tests/infofeaturesfi-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
+if ! diff files/tests/infofeaturesad.txt files/tests/infofeaturesad-$(date "+%Y-%m-%d").txt >/dev/null 2>&1
 then
 	echo -e  "infofeatures test is ${RED}failing${NC}"
 else
