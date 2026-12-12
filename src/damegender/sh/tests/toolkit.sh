@@ -76,7 +76,7 @@ if [ $? -eq 0 ]; then
 	echo -e "mail2gender test is ${GREEN}ok${NC}"
     fi
 
-    python3 newspaper2gender.py https://www.eldiario.es/euskadi/eh-bildu-quiere-mantener-bloque-investidura-busca-aglutinar-izquierdas-fuerzas-soberanistas_1_13711958.html > files/tests/newspaper2gender-$(date "+%Y-%m-%d-%H").txt
+    python3 newspaper2gender.py https://www.publico.es/mujer/video-organizan-feminismos-combatir-ultraderecha.html > files/tests/newspaper2gender-$(date "+%Y-%m-%d-%H").txt
 
     if ! diff files/tests/newspaper2gender.txt files/tests/newspaper2gender-$(date "+%Y-%m-%d-%H").txt >/dev/null 2>&1
     then
@@ -86,14 +86,14 @@ if [ $? -eq 0 ]; then
 	echo -e  "newspaper2gender test is ${GREEN}ok${NC}"
     fi
 
-    # python3 get-wikidata-names.py female --total=ad
+    python3 get-wikidata-names.py female --total=ad
 
-    # if [ -f names.csv ]
-    # then
-    # 	echo -e  "get-wikidata-names.py test is ${GREEN}ok${NC}"
-    # else
-    # 	echo -e  "get-wikidata-names.py test is ${RED}failing${NC}"
-    # fi
+    if [ -f names.csv ]
+    then
+	echo -e  "get-wikidata-names.py test is ${GREEN}ok${NC}"
+    else
+	echo -e  "get-wikidata-names.py test is ${RED}failing${NC}"
+    fi
 
     python3 get-wikidata-surnames.py --total=ad
 
@@ -112,3 +112,4 @@ rm -rf /tmp/clonedir
 rm -rf files/tmp
 echo "cleaning temporary files"
 rm files/tests/*$(date "+%Y")*.txt
+rm names.csv surnames.csv
