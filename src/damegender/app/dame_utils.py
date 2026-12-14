@@ -38,6 +38,8 @@ class DameUtils():
         # the country and the value is the path with names and sex
         if ((sex == "male") or (sex == "males") or (sex == 1)):
             path = {# COUNTRIES
+                    "ad": "files/names/names_ad/admales.csv",
+                    "ae": "files/names/names_ae/aemales.csv",
                     "ar": "files/names/names_ar/armales.csv",
                     "at": "files/names/names_at/atmales.csv",
                     "au": "files/names/names_au/aumales.csv",
@@ -75,12 +77,15 @@ class DameUtils():
                     "arabic": "files/names/languages/arabicmales.csv",
                     "english": "files/names/languages/englishmales.csv",
                     "finnish": "files/names/languages/finnishmales.csv",
-                    "french": "files/names/languages/frenchmales.csv",                
+                    "french": "files/names/languages/frenchmales.csv",
                     "german": "files/names/languages/germanmales.csv",
                     "portuguese": "files/names/languages/portuguesemales.csv",
                     "spanish": "files/names/languages/spanishmales.csv"}
         elif ((sex == "female") or (sex == "females") or (sex == 0)):
-            path = {"ar": "files/names/names_ar/arfemales.csv",
+            path = {
+                    "ad": "files/names/names_ad/adfemales.csv",
+                    "ae": "files/names/names_ae/aefemales.csv",
+                    "ar": "files/names/names_ar/arfemales.csv",
                     "at": "files/names/names_at/atfemales.csv",
                     "au": "files/names/names_au/aufemales.csv",
                     "be": "files/names/names_be/befemales.csv",
@@ -117,11 +122,11 @@ class DameUtils():
                     "arabic": "files/names/languages/arabicfemales.csv",
                     "english": "files/names/languages/englishfemales.csv",
                     "finnish": "files/names/languages/finnishfemales.csv",
-                    "french": "files/names/languages/frenchfemales.csv",                
+                    "french": "files/names/languages/frenchfemales.csv",
                     "german": "files/names/languages/germanfemales.csv",
                     "portuguese": "files/names/languages/portuguesefemales.csv",
                     "spanish": "files/names/languages/spanishfemales.csv"}
-                    
+
         elif ((sex == "all") or (sex == 2)):
             path = {"ar": "files/names/names_ar/arall.csv",
                     "at": "files/names/names_at/atall.csv",
@@ -159,11 +164,11 @@ class DameUtils():
                     "arabic": "files/names/languages/arabicall.csv",
                     "english": "files/names/languages/englishall.csv",
                     "finnish": "files/names/languages/finnishall.csv",
-                    "french": "files/names/languages/frenchall.csv",                
+                    "french": "files/names/languages/frenchall.csv",
                     "german": "files/names/languages/germanall.csv",
                     "portuguese": "files/names/languages/portugueseall.csv",
                     "spanish": "files/names/languages/spanishall.csv"}
-                    
+
         return path
 
     def string2array(self, string):
@@ -304,10 +309,10 @@ class DameUtils():
         aux = ""
         for c in unicodedata.normalize('NFD', str(s)):
             match = re.search(r'[0-9]', c)
-            if not(match):                      
+            if not(match):
                 aux = aux + c
         return aux
-    
+
     def force_whitespaces(self, s):
         # replace underscore, hyphens, ... by white spaces
         aux = ""
@@ -410,7 +415,7 @@ class DameUtils():
         for char in unicodedata.normalize('NFC', s):
             newstring = newstring + unidecode.unidecode(char)
         return newstring
-    
+
     def string_contains_only_chars_and_white_spaces(self, s):
         # given the string s returns true if it contains only chars
         newstring = self.string_decoded(s)
@@ -421,7 +426,7 @@ class DameUtils():
         else:
             bool0 = False
         return bool0
-    
+
     def email_string2username(self, s):
         # given the string s returns the gender
         if self.string_contains_email(s):
@@ -836,7 +841,7 @@ class DameUtils():
         delimiter = kwargs.get('delimiter', '|')
         # dictionary where the data are dumped
         dicc = kwargs.get('dicc', {})
-        # filter_pos is about csv position 
+        # filter_pos is about csv position
         filter_pos = kwargs.get('filter_pos', 0)
         # filter_char is about the gender char (example: 'F')
         filter_char = kwargs.get('filter_char', '')
@@ -919,7 +924,7 @@ class DameUtils():
     def check_connection(self, url, *args, **kwargs):
         # Check connection
         timeout = kwargs.get('timeout', 3)
-        error_message = kwargs.get('error_message', True)        
+        error_message = kwargs.get('error_message', True)
         bool0 = False
         try:
             r1 = requests.get(url, timeout=timeout)
@@ -930,4 +935,3 @@ class DameUtils():
             if error_message:
                 print("There are not network connection")
         return bool0
-    
