@@ -81,7 +81,7 @@ setup(name='damegender',
                     'damegender.names': ['*'],
                     'damegender.datamodels': ['*'],
                     'damegender.root': ['*']},
-      data_files=[('damegender', ['src/damegender/GPL.txt', 'src/damegender/README.md', 'src/damegender/config.cfg', 'src/damegender/config.enabled.cfg', 'src/damegender/files/features_list.csv', 'src/damegender/files/features_list_cat.csv', 'src/damegender/files/features_list_no_cat.csv', 'src/damegender/files/features_list_no_undefined.csv', 'src/damegender/files/scientifics.txt', 'src/damegender/files/pca.json', 'src/damegender/files/gnu-maintainers.csv', 'src/damegender/files/forbes2020.csv', 'src/damegender/files/logs/grep.tmp'] + files_one_level_drop_pwd(cwd+"/src/damegender/files/datamodels") + files_one_level_drop_pwd(cwd+"/src/damegender/files/images") + files_one_level_drop_pwd(cwd+"/src/damegender/files/mbox") + files_one_level_drop_pwd(cwd+"/src/damegender/files/names") + files_one_level_drop_pwd(cwd+"/src/damegender/files/inesurnames") + files_one_level_drop_pwd(cwd+"/src/damegender/files/tests") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/languages") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/logs") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/regenerate") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/tests"))],
+      data_files=[('damegender', ['src/damegender/GPL.txt', 'src/damegender/README.md', 'src/damegender/config.cfg', 'src/damegender/config.enabled.cfg', 'src/damegender/files/features_list.csv', 'src/damegender/files/features_list_cat.csv', 'src/damegender/files/features_list_no_cat.csv', 'src/damegender/files/features_list_no_undefined.csv', 'src/damegender/files/scientifics.txt', 'src/damegender/files/pca.json', 'src/damegender/files/gnu-maintainers.csv', 'src/damegender/files/forbes2020.csv', 'src/damegender/files/logs/grep.tmp'] + files_one_level_drop_pwd(cwd+"/src/damegender/files/datamodels") + files_one_level_drop_pwd(cwd+"/src/damegender/files/mbox") + files_one_level_drop_pwd(cwd+"/src/damegender/files/names") + files_one_level_drop_pwd(cwd+"/src/damegender/files/inesurnames") + files_one_level_drop_pwd(cwd+"/src/damegender/files/tests") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/languages") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/logs") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/regenerate") + files_one_level_drop_pwd(cwd+"/src/damegender/sh/tests"))],
       install_requires=[
           'markdown',
           'nltk',
@@ -92,6 +92,7 @@ setup(name='damegender',
           'unidecode',
           'pandas',
           'matplotlib',
+          'SPARQLWrapper',
           'json2html'
       ],
       extras_require = {

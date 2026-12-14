@@ -17,7 +17,7 @@ name = "damegender"  # Required
 #
 # For a discussion on single-sourcing the version, see
 # https://packaging.python.org/guides/single-sourcing-package-version/
-version = "0.6.0"  # Required
+version = "0.6.0.post9"  # Required
 
 # This is a one-line description or tagline of what your project does. This
 # corresponds to the "Summary" metadata field:
@@ -104,14 +104,15 @@ classifiers = [  # Optional
 # https://packaging.python.org/discussions/install-requires-vs-requirements/
 
 dependencies = [ # Optional
-  # "nltk",
-  # "numpy",
-  # "requests",
-  # "scikit-learn",
+  "nltk",
+  "numpy",
+  "requests",
+  "scikit-learn",
   "unidecode",
-  # "pandas",
-  # "matplotlib",
-  # "json2html",
+  "pandas",
+  "matplotlib",
+  "json2html",
+  "SPARQLWrapper"
 ]
 
 # List additional groups of dependencies here (e.g. development
@@ -155,7 +156,7 @@ main = "main:main"
 [tool.setuptools]
 # If there are data files included in your packages that need to be
 # installed, specify them here.
-package-data = {"damegender" = ['manual/damegender.pdf', 'src/damegender/sh/*', 'src/damegender/files/*'] }
+package-data = {"damegender" = ['src/damegender/sh/*']}
 
 [build-system]
 # These are the assumed default build requirements from pip:
