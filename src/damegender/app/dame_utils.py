@@ -633,6 +633,15 @@ class DameUtils():
         fo.close()
         return 1
 
+    def dicc2csvfile(self, dicc, csvpath):
+        # given a simple dictionary make a csv file
+        with open(csvpath, mode='w', newline='') as file:
+            writer = csv.writer(file)
+            writer.writerow(dicc.keys())  # Write header
+            writer.writerow(dicc.values())  # Write values
+        return 1
+
+
     def diccnames2csvfile(self, dicc, csvpath):
         # given a dictionary where the names are keys make a csv file
         # where the first column are names and the second column is
