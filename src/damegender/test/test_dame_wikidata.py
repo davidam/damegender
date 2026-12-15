@@ -48,6 +48,17 @@ WHERE
   } # Ayuda a obtener la etiqueta en tu idioma; si no es así, entonces default for all languages, y si tampoco, en inglés.
 }"""
         r = dw.get_results(endpoint_url, query)
-        print(r)
-        print(len(r["results"]["bindings"]))
         self.assertTrue(len(r["results"]["bindings"]) > 10)
+
+    def test_get_results2(self):
+        endpoint_url = "https://query-next.wikidata.org/sparql"
+
+        query = """#Número de personas en Wikidata
+#title: Número de personas en Wikidata
+SELECT (COUNT(*) AS ?count)
+WHERE {
+  ?item wdt:P31 wd:Q5 .
+}"""
+        r = dw.get_results(endpoint_url, query)
+        num_people = int(r["results"]["bindings"][0]["count"]["value"])
+        self.assertTrue(num_people > 10000)
