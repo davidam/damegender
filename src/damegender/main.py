@@ -399,8 +399,8 @@ elif ((args.verbose) or (args.total == "all")):
         force_whitespaces=args.force_whitespaces)
     print("%s gender guessed is %s"
               % (str(args.name), du.int2gender(guess)))
-    
-        
+
+
 else:
     n_males = s.name_frec(
         args.name, dataset=args.total,
@@ -610,11 +610,11 @@ else:
         print("%s females for %s from Spanish statistics"
               % (n_females, args.name))
 
-        
+
     if (args.ml):
         try:
             from app.dame_sexmachine import DameSexmachine
-            s = DameSexmachine()        
+            s = DameSexmachine()
         except ModuleNotFoundError:
             print("there are modules not installed")
             print("try:")
@@ -658,4 +658,3 @@ else:
         elif (guess == 2):
             sex = "unknown"
         print("%s gender predicted is %s" % (str(args.name), sex))
-
