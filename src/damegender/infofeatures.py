@@ -25,9 +25,12 @@
 # DESCRIPTION: returns features with different datasets (corpus)
 
 from app.dame_gender import Gender
+from app.dame_utils import DameUtils
 import argparse
 
 g = Gender()
+du = DameUtils()
+dicc = {}
 
 parser = argparse.ArgumentParser()
 parser.add_argument('corpus', default="es",
@@ -41,7 +44,8 @@ parser.add_argument('corpus', default="es",
                              'cz',
                              'de', 'dj', 'dk', 'dm', 'do', 'dz',
                              'ec', 'ee', 'eg', 'er', 'es', 'et',
-                             'fi', 'fj', 'fr', 'gb', 'ie', 'is', 'it',
+                             'fi', 'fj', 'fm', 'fr',
+                             'ga', 'gb', 'ge', 'ie', 'is', 'it',
                              'no', 'nz', 'mx', 'pt', 'ru_en', 'se',
                              'si', 'uy', 'us',
                               # GENERAL
@@ -49,9 +53,8 @@ parser.add_argument('corpus', default="es",
                               # LANGUAGES
                               'arabic', 'english', 'finnish', 'french',
                               'german', 'portuguese', 'spanish'])
-
+parser.add_argument('--outcsv', default="files/tests/infofeatures.csv")
 args = parser.parse_args()
-
 
 
 # LETTER A
@@ -63,6 +66,7 @@ for i in g.females_list(corpus=args.corpus):
 
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with letter/s a: %s " % nfemales)
+dicc["females_with_a"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -70,7 +74,7 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with letter/s a: %s " % nmales)
-
+dicc["males_with_a"] = nmales
 
 # LAST LETTER A
 print("---------------------------------------------------------------")
@@ -80,6 +84,7 @@ for i in g.females_list(corpus=args.corpus):
         females = females + 1
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with last letter a: %s " % nfemales)
+dicc["females_with_last_letter_a"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -87,6 +92,7 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with last letter a: %s " % nmales)
+dicc["males_with_last_letter_a"] = nmales
 
 # LAST LETTER O
 print("---------------------------------------------------------------")
@@ -96,6 +102,7 @@ for i in g.females_list(corpus=args.corpus):
         females = females + 1
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with last letter o: %s " % nfemales)
+dicc["females_with_last_letter_o"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -103,6 +110,7 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with last letter o: %s " % nmales)
+dicc["males_with_last_letter_o"] = nmales
 
 # LAST LETTER E
 print("---------------------------------------------------------------")
@@ -112,6 +120,7 @@ for i in g.females_list(corpus=args.corpus):
         females = females + 1
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with last letter e: %s " % nfemales)
+dicc["females_with_last_letter_e"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -119,6 +128,7 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with last letter e: %s " % nmales)
+dicc["males_with_last_letter_e"] = nmales
 
 # LAST LETTER CONSONANT
 print("---------------------------------------------------------------")
@@ -128,6 +138,7 @@ for i in g.females_list(corpus=args.corpus):
         females = females + 1
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with last letter consonant: %s" % nfemales)
+dicc["females_with_last_letter_consonant"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -135,6 +146,7 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with last letter consonant: %s" % nmales)
+dicc["males_with_last_letter_consonant"] = nmales
 
 
 # LAST LETTER VOCAL
@@ -145,6 +157,7 @@ for i in g.females_list(corpus=args.corpus):
         females = females + 1
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with last letter vocal: %s" % nfemales)
+dicc["females_with_last_letter_vocal"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -152,6 +165,8 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with last letter vocal: %s" % nmales)
+dicc["males_with_last_letter_vocal"] = nmales
+
 print("---------------------------------------------------------------")
 
 # FIRST LETTER
@@ -195,6 +210,7 @@ for i in g.females_list(corpus=args.corpus):
         females = females + 1
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with first letter consonant: %s" % nfemales)
+dicc["females_with_first_letter_consonant"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -202,7 +218,7 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with first letter consonant: %s" % nmales)
-
+dicc["males_with_first_letter_consonant"] = nmales
 
 # FIRST LETTER VOCAL
 print("---------------------------------------------------------------")
@@ -212,6 +228,7 @@ for i in g.females_list(corpus=args.corpus):
         females = females + 1
 nfemales = (females / len(g.females_list(corpus=args.corpus)))
 print("Females with first letter vocal: %s" % nfemales)
+dicc["females_with_first_letter_vocal"] = nfemales
 
 males = 0
 for i in g.males_list(corpus=args.corpus):
@@ -219,3 +236,6 @@ for i in g.males_list(corpus=args.corpus):
         males = males + 1
 nmales = (males / len(g.males_list(corpus=args.corpus)))
 print("Males with first letter vocal: %s" % nmales)
+dicc["males_with_first_letter_vocal"] = nmales
+
+du.dicc2csvfile(dicc, args.outcsv)
