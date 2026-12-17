@@ -139,8 +139,8 @@ class DameSexmachine(Gender):
 
     def adaboost(self):
         # classify names by gender
-        X = np.array(self.ds.features_list(path="files/names/all.csv"))
-        y = self.csv2gender_list(path="files/names/all.csv")
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = self.csv2gender_list(path="files/names/allnoundefined+header.csv")
         clf = AdaBoostClassifier(n_estimators=100)
         clf.fit(X, y)
         filename = 'files/datamodels/adaboost_model.sav'
@@ -149,7 +149,7 @@ class DameSexmachine(Gender):
 
     def adaboost_load(self):
         # Uses the pickle library to read the file
-        # 'files/datamodels/adaboost_model.sav' and
+        # 'files/datamodels/adaboost_model.sav' andn
         # returns the saved model as a clf object
         pkl_file = open('files/datamodels/adaboost_model.sav', 'rb')
         clf = pickle.load(pkl_file)
@@ -158,8 +158,8 @@ class DameSexmachine(Gender):
 
     def svc(self):
         # Scikit svc classifier
-        X = np.array(self.features_list(path="files/names/all.csv"))
-        y = self.csv2gender_list(path="files/names/all.csv")
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = self.csv2gender_list(path="files/names/allnoundefined+header.csv")
         clf = svm.SVC()
         clf.fit(X, y)
         filename = 'files/datamodels/svc_model.sav'
@@ -176,8 +176,8 @@ class DameSexmachine(Gender):
     def sgd(self):
         # classifies X (features list) and y (gender list)
         # using SGD and returns a model
-        X = np.array(self.features_list(path="files/names/all.csv"))
-        y = self.csv2gender_list("files/names/all.csv")
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = self.csv2gender_list("files/names/allnoundefined+header.csv")
         clf = SGDClassifier(loss="log").fit(X, y)
         filename = 'files/datamodels/sgd_model.sav'
         pickle.dump(clf, open(filename, 'wb'))
@@ -193,8 +193,8 @@ class DameSexmachine(Gender):
     def gaussianNB(self):
         # classifies X (features list) and y (gender list)
         # using Gaussian NB and returns a model
-        x = np.array(self.features_list(path="files/names/all.csv"))
-        y = np.array(self.csv2gender_list(path="files/names/all.csv"))
+        x = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = np.array(self.csv2gender_list(path="files/names/allnoundefined+header.csv"))
         # Create a Gaussian Classifier
         model = GaussianNB()
         # Train the model using the training sets
@@ -212,8 +212,8 @@ class DameSexmachine(Gender):
 
     def multinomialNB(self):
         # Scikit bayesian classifier
-        X = np.array(self.features_list(path="files/names/all.csv"))
-        y = np.array(self.csv2gender_list(path="files/names/all.csv"))
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = np.array(self.csv2gender_list(path="files/names/allnoundefined+header.csv"))
         model = MultinomialNB()
         model.fit(X, y)
         filename = 'files/datamodels/multinomialNB_model.sav'
@@ -229,8 +229,8 @@ class DameSexmachine(Gender):
 
     def bernoulliNB(self):
         # Scikit bayesian classifier
-        X = np.array(self.features_list(path="files/names/all.csv"))
-        y = np.array(self.csv2gender_list(path="files/names/all.csv"))
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = np.array(self.csv2gender_list(path="files/names/allnoundefined+header.csv"))
         model = BernoulliNB()
         model.fit(X, y)
         filename = 'files/datamodels/bernoulliNB_model.sav'
@@ -246,8 +246,8 @@ class DameSexmachine(Gender):
 
     def forest(self):
         # Scikit forest classifier
-        X = np.array(self.features_list(path="files/names/all.csv"))
-        y = np.array(self.csv2gender_list(path="files/names/all.csv"))
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = np.array(self.csv2gender_list(path="files/names/allnoundefined+header.csv"))
         X, y = make_classification(n_samples=7000,
                                    n_features=33,
                                    n_informative=33,
@@ -269,8 +269,8 @@ class DameSexmachine(Gender):
 
     def tree(self):
         # Scikit forest classifier
-        X = np.array(self.features_list(path="files/names/all.csv"))
-        y = np.array(self.csv2gender_list(path="files/names/all.csv"))
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = np.array(self.csv2gender_list(path="files/names/allnoundefined+header.csv"))
         clf = tree.DecisionTreeClassifier()
         clf = clf.fit(X, y)
         filename = 'files/datamodels/tree_model.sav'
@@ -286,8 +286,8 @@ class DameSexmachine(Gender):
 
     def mlp(self):
         # returns the trained model with MLP as a result.
-        X = np.array(self.features_list(path="files/names/all.csv"))
-        y = np.array(self.csv2gender_list(path="files/names/all.csv"))
+        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+        y = np.array(self.csv2gender_list(path="files/names/allnoundefined+header.csv"))
         clf = MLPClassifier(solver='lbfgs', alpha=1e-5,
                             hidden_layer_sizes=(5, 2), random_state=1)
         clf.fit(X, y)
@@ -304,8 +304,8 @@ class DameSexmachine(Gender):
 
     # def xgboost(self):
     #     # Scikit xgboost classifier
-    #     X = np.array(self.features_list(path="files/names/all.csv"))
-    #     y = np.array(self.csv2gender_list(path="files/names/all.csv"))
+    #     X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
+    #     y = np.array(self.csv2gender_list(path="files/names/allnoundefined+header.csv"))
     #     model = XGBClassifier()
     #     model.fit(X, y)
     #     filename = 'files/datamodels/xgboost_model.sav'
