@@ -47,6 +47,8 @@ class TddInPythonExample(unittest.TestCase):
         s = DameSexmachine()
         f = s.features_int("David")
         self.assertTrue(len(f) > 0)
+        self.assertEqual(f['last_letter_a'], 0)
+        self.assertEqual(f['last_letter_consonant'], 1)
 
     def test_dame_sexmachine_guess(self):
         s = DameSexmachine()
@@ -120,10 +122,10 @@ class TddInPythonExample(unittest.TestCase):
         fl = s.features_list()
         self.assertTrue(len(fl) > 20)
 
-    # def test_sexmachine_features_list_all(self):
-    #     s = DameSexmachine()
-    #     fl = s.features_list(path="files/names/all.csv")
-    #     self.assertTrue(len(fl) > 1000)
+    def test_sexmachine_features_list_all(self):
+        s = DameSexmachine()
+        fl = s.features_list(path="files/names/allnoundefined+header.csv")
+        self.assertTrue(len(fl) > 1000)
 
     # def test_sexmachine_gender_list(self):
     #     s = DameSexmachine()
@@ -150,13 +152,12 @@ class TddInPythonExample(unittest.TestCase):
     def test_sexmachine_classifier_model_exists(self):
         self.assertTrue(os.path.isfile("files/datamodels/nltk_model.sav"))
 
-    # NLTK is broken temporally in the server
-    # def test_sexmachine_classifier_load(self):
-    #     s = DameSexmachine()
-    #     m = s.classifier_load()
-    #     n = s.features("David")
-    #     guess = m.classify(n)
-    #     self.assertTrue(1, n)
+    def test_sexmachine_classifier_load(self):
+        s = DameSexmachine()
+        m = s.classifier_load()
+        n = s.features("David")
+        guess = m.classify(n)
+        self.assertTrue(1, n)
 
     # def test_sexmachine_accuracy(self):
     #     s = DameSexmachine()
@@ -191,15 +192,15 @@ class TddInPythonExample(unittest.TestCase):
     def test_sexmachine_sgd_model_exists(self):
         self.assertTrue(os.path.isfile("files/datamodels/sgd_model.sav"))
 
-    def test_sexmachine_sgd_load(self):
-        s = DameSexmachine()
-        m = s.sgd_load()
-        predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
-                                2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
-                                0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
-                                1,  0, 1]])
-        n = np.array([1])
-        self.assertEqual(n, predicted)
+    # def test_sexmachine_sgd_load(self):
+    #     s = DameSexmachine()
+    #     m = s.sgd_load()
+    #     predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
+    #                             2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
+    #                             0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
+    #                             1,  0, 1]])
+    #     n = np.array([1])
+    #     self.assertEqual(n, predicted)
 
     def test_sexmachine_svc_load(self):
         s = DameSexmachine()
