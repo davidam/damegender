@@ -166,28 +166,28 @@ class TddInPythonExample(unittest.TestCase):
     def test_sexmachine_forest(self):
         self.assertTrue(os.path.isfile("files/datamodels/forest_model.sav"))
 
-    # def test_sexmachine_forest_load(self):
-    #     s = DameSexmachine()
-    #     m = s.forest_load()
-    #     predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
-    #                             2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
-    #                             0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
-    #                             1,  0, 1]])
-    #     a = np.array([0.65])
-    #     self.assertEqual(predicted, a)
+    def test_sexmachine_forest_load(self):
+        s = DameSexmachine()
+        m = s.forest_load()
+        predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
+                                2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
+                                0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
+                                1,  0, 1]])
+        a = np.array([0.65])
+        self.assertEqual(predicted, a)
 
     def test_sexmachine_tree(self):
         self.assertTrue(os.path.isfile("files/datamodels/tree_model.sav"))
 
-    # def test_sexmachine_tree_load(self):
-    #     s = DameSexmachine()
-    #     m = s.tree_load()
-    #     predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
-    #                             2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
-    #                             0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
-    #                             1,  0, 1]])
-    #     a = np.array([0])
-    #     self.assertEqual(predicted, a)
+    def test_sexmachine_tree_load(self):
+        s = DameSexmachine()
+        m = s.tree_load()
+        predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
+                                2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
+                                0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
+                                1,  0, 1, 0]])
+        a = np.array([1])
+        self.assertEqual(predicted, a)
 
     def test_sexmachine_sgd_model_exists(self):
         self.assertTrue(os.path.isfile("files/datamodels/sgd_model.sav"))
@@ -208,24 +208,25 @@ class TddInPythonExample(unittest.TestCase):
         predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
                                 2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
                                 0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
-                                1,  0, 1]])
+                                1,  0, 1, 1]])
         n = np.array([0])
         self.assertTrue(np.array_equal(predicted, n))
 
-    # def test_sexmachine_multinomialNB_load(self):
-    #     s = DameSexmachine()
-    #     m = s.multinomialNB_load()
-    #     array = [[0,  0,  1,  0, 21,  0,  0,  0,  0,
-    #               34,  2,  0,  0,  0,  0,  0, 0, 0,
-    #               0,  0,  5,  0,  0,  0,  0,  0,  2,
-    #               0,  0,  0, 34,  1,  0],
-    #              [0,  0,  0,  0, 21,  0,  0,  0,  0,
-    #               34,  0,  0,  0,  0,  0,  1, 0, 0,
-    #               0,  0,  5,  0,  0,  1,  0,  0,  1,
-    #               0,  0,  1, 34,  0,  0]]
-    #     predicted = m.predict(array)
-    #     n = np.array([0])
-    #     self.assertTrue(np.array_equal(predicted, n))
+    def test_sexmachine_multinomialNB_load(self):
+        s = DameSexmachine()
+        m = s.multinomialNB_load()
+        array = [[0,  0,  1,  0, 21,  0,  0,  0,  0,
+                  34,  2,  0,  0,  0,  0,  0, 0, 0,
+                  0,  0,  5,  0,  0,  0,  0,  0,  2,
+                  0,  0,  0, 34,  1,  0, 1],
+                 [0,  0,  0,  0, 21,  0,  0,  0,  0,
+                  34,  0,  0,  0,  0,  0,  1, 0, 0,
+                  0,  0,  5,  0,  0,  1,  0,  0,  1,
+                  0,  0,  1, 34,  0,  0, 0]]
+        predicted = m.predict(array)
+        print(predicted)
+        n = np.array([0, 1])
+        self.assertTrue(np.array_equal(predicted, n))
 
     def test_sexmachine_bernoulliNB_load(self):
         s = DameSexmachine()
@@ -234,8 +235,8 @@ class TddInPythonExample(unittest.TestCase):
             [[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
               2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
               0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
-              1,  0, 1]])
-        n = np.array([2])
+              1,  0, 1, 1]])
+        n = np.array([0])
         self.assertTrue(np.array_equal(predicted, n))
 
     def test_sexmachine_mlp_load(self):
@@ -245,8 +246,8 @@ class TddInPythonExample(unittest.TestCase):
             [[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
               2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
               0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
-              1,  0, 1]])
-        n = np.array([0])
+              1,  0, 1, 0]])
+        n = np.array([1])
         self.assertTrue(np.array_equal(predicted, n))
 
     def test_sexmachine_adaboost_model_exists(self):
