@@ -96,6 +96,10 @@ class DameSexmachine(Gender):
             features_int["last_letter_vocal"] = 1
         else:
             features_int["last_letter_vocal"] = 0
+        if (chr(features_int["last_letter"]) in 'bcdfghjklmnpqrstvwxyz'):
+            features_int["last_letter_consonant"] = 1
+        else:
+            features_int["last_letter_consonant"] = 0
         # h = hyphen.Hyphenator('en_US')
         # features_int["syllables"] = len(h.syllables(name))
         if (ord(name[-1].lower()) == "a"):
@@ -386,7 +390,7 @@ class DameSexmachine(Gender):
                    gender_encoded=False, ml="nltk", *args, **kwargs):
         # guess list method
         dataset = kwargs.get('dataset', 'us')
-        standard = kwargs.get('standard', 'damegender')        
+        standard = kwargs.get('standard', 'damegender')
         slist = []
         with open(path) as csvfile:
             sexreader = csv.reader(csvfile, delimiter=',', quotechar='|')
