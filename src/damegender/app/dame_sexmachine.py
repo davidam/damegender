@@ -178,7 +178,7 @@ class DameSexmachine(Gender):
         # using SGD and returns a model
         X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
         y = self.csv2gender_list("files/names/allnoundefined+header.csv")
-        clf = SGDClassifier(loss="log").fit(X, y)
+        clf = SGDClassifier(loss="hinge", penalty="l2", max_iter=500).fit(X, y)
         filename = 'files/datamodels/sgd_model.sav'
         pickle.dump(clf, open(filename, 'wb'))
         return clf
