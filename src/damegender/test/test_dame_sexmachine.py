@@ -192,15 +192,15 @@ class TddInPythonExample(unittest.TestCase):
     def test_sexmachine_sgd_model_exists(self):
         self.assertTrue(os.path.isfile("files/datamodels/sgd_model.sav"))
 
-    # def test_sexmachine_sgd_load(self):
-    #     s = DameSexmachine()
-    #     m = s.sgd_load()
-    #     predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
-    #                             2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
-    #                             0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
-    #                             1,  0, 1]])
-    #     n = np.array([1])
-    #     self.assertEqual(n, predicted)
+    def test_sexmachine_sgd_load(self):
+        s = DameSexmachine()
+        m = s.sgd_load()
+        predicted = m.predict([[0,  0,  1,  0, 21,  0,  0,  0,  0, 34,
+                                2,  0,  0,  0,  0,  0, 0,  0,  0,  5,
+                                0,  0,  0,  0,  0,  2,  0,  0,  0, 34,
+                                1,  0, 1, 0]])
+        n = np.array([1])
+        self.assertEqual(n, predicted)
 
     def test_sexmachine_svc_load(self):
         s = DameSexmachine()
