@@ -253,20 +253,19 @@ class TddInPythonExample(unittest.TestCase):
     def test_sexmachine_adaboost_model_exists(self):
         self.assertTrue(os.path.isfile("files/datamodels/adaboost_model.sav"))
 
-    # NTLK is broken temporally
-    # def test_dame_gender_confusion_matrix_gender(self):
-    #     ds = DameSexmachine()
-    #     path1 = "files/names/min.csv"
-    #     path2 = "files/names/min.csv.json"
-    #     cm = ds.confusion_matrix_gender(path=path1)
-    #     am = [[1, 0, 0], [0, 5, 0], [0, 5, 0]]
-    #     self.assertEqual(cm, am)
-    #     cm = ds.confusion_matrix_gender(path=path1, ml="nltk")
-    #     am = [[1, 0, 0], [0, 5, 0], [0, 5, 0]]
-    #     self.assertEqual(cm, am)
-    #     cm = ds.confusion_matrix_gender(path=path1, jsonf=path2, ml="nltk")
-    #     am = [[1, 0, 0], [0, 5, 0], [0, 5, 0]]
-    #     self.assertEqual(cm, am)
+    def test_dame_gender_confusion_matrix_gender(self):
+        ds = DameSexmachine()
+        path1 = "files/names/min.csv"
+        path2 = "files/names/min.csv.json"
+        cm = ds.confusion_matrix_gender(path=path1)
+        am = [[1, 0, 0], [0, 5, 0], [0, 5, 0]]
+        self.assertEqual(cm, am)
+        cm = ds.confusion_matrix_gender(path=path1, ml="nltk")
+        am = [[1, 0, 0], [0, 5, 0], [0, 5, 0]]
+        self.assertEqual(cm, am)
+        cm = ds.confusion_matrix_gender(path=path1, jsonf=path2, ml="nltk")
+        am = [[1, 0, 0], [0, 5, 0], [0, 5, 0]]
+        self.assertEqual(cm, am)
 
     def test_dame_sexmachine_json2gender_list(self):
         ds = DameSexmachine()
