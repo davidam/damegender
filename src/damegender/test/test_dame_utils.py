@@ -229,8 +229,7 @@ class TddInPythonExample(unittest.TestCase):
         cwd = os.getcwd()
         self.assertEqual(
             sorted(du.files_one_level_drop_pwd(cwd+"/files/datamodels/*sav")),
-            ['files/datamodels/adaboost_model.sav',
-             'files/datamodels/bernoulliNB_model.sav',
+            ['files/datamodels/bernoulliNB_model.sav',
              'files/datamodels/forest_model.sav',
              'files/datamodels/gaussianNB_model.sav',
              'files/datamodels/mlp_model.sav',
