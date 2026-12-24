@@ -43,30 +43,54 @@ DAMe Gender is for you!
 
 ### With python package
 
-    $ python3 -m venv /tmp/d
+    
+    $ python3.14 -m venv /tmp/d
     $ cd /tmp/d
     $ source bin/activate
-    $ pip install --upgrade pip
-    $ pip3 install damegender[all]
-    $ cd lib/python3.5/site-packages/damegender
-    $ python3 main.py David
+    $ python3.14 -m pip install --upgrade pip
+    $ python3.14 -m pip install damegender[all]
+    $ cd lib/python3.14/site-packages/damegender
+    $ python3.14 main.py David
+    
 
 To install APIs extra dependencies:
 
-    $ pip3 install damegender[apis]
+    $ python3.14 -m pip install damegender[apis]
 
 To install mailing lists and repositories extra dependencies:
 
-    $ pip3 install damegender[mails_and_repositories]
+    $ python3.14 -m pip install damegender[mails_and_repositories]
 
 To install all possible dependencies
 
-    $ pip3 install damegender[all]
+    $ python3.14 -m pip install damegender[all]
+
+## Testing
+
+### python unit test
+    $ python3.14 -m pip install pytest
+    $ cd src/damegender
+    $ python3.14 -m pytest test
+
+### postinstall.py
+
+If you are having troubles with machine learning test, you can regenerate the .sav models:
+
+    $ python3.14 postinstall.py --allstuff
+
+### testing commands
+    $ cd sh/tests
+    $ ./basics.sh
+    $ ./apis.sh
+    $ ./extra.sh
+    $ ./mergeinterfiles.sh
+    $ ./toolkit.sh
+    
 
 ## Obtaining an api key
 
 Currently you can need an api key from:
--   [Genderize](https://store.genderize.io/)
+-   [Genderize](https://genderize.io/)
 -   [Gender API](https://gender-api.com)
 -   [NameAPI](https://www.nameapi.org/)
 -   [Namsor](https://namsor.app/api-documentation)
@@ -94,7 +118,41 @@ freeely.
     >>> import nltk
     >>> nltk.download('names')
 
+# Using
+
+## Hello! Guess a name!
+
+    $ python3 main.py Paula --total=es
+
+## Many commands! I want a faq!
+
+English...
+
+   $ firefox https://github.com/davidam/damegender/blob/master/faq.org &
+
+Português...
+
+    $ firefox https://github.com/davidam/damegender/blob/master/faq.br.org &
+
+# Papers
+
+## 2023
+
+-  [Un Dataset Internacional Acerca de Nombres, Género y Frecuencias en Damegender: Contando Hombres y Mujeres en Debian GNU/Linux](https://cgscholar.com/bookstore/works/un-dataset-internacional-acerca-de-nombres-genero-y-frecuencias-en-damegender)
+
+## 2020
+
+-  [Damegender: Writing and Comparing Gender Detection Tools](http://ceur-ws.org/Vol-2754/paper3.pdf)
+
 # Speeches, Seminars, Expressions of Support
+
+## 2024
+
+- [Un Dataset Internacional Acerca de Nombres, Género y Frecuencias en Damegender: Contando Hombres y Mujeres en Debian GNU/Linux (Valencia, Common Grounds)](https://cgscholar.com/cg_event/events/T24es/schedule#2024-03-07)
+
+## 2023
+
+-  [OpenDataDay with grant (Argentina Buenos Aires, 2023)](https://blog.okfn.org/2023/03/01/winners-open-data-days-2023-small-grants-programme/)
 
 ## 2021
 

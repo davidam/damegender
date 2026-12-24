@@ -43,25 +43,49 @@ DAMe Gender is for you!
 
 ### With python package
 
-    $ python3 -m venv /tmp/d
+    
+    $ python3.14 -m venv /tmp/d
     $ cd /tmp/d
     $ source bin/activate
-    $ pip install --upgrade pip
-    $ pip3 install damegender[all]
-    $ cd lib/python3.5/site-packages/damegender
-    $ python3 main.py David
+    $ python3.14 -m pip install --upgrade pip
+    $ python3.14 -m pip install damegender[all]
+    $ cd lib/python3.14/site-packages/damegender
+    $ python3.14 main.py David
+    
 
 To install APIs extra dependencies:
 
-    $ pip3 install damegender[apis]
+    $ python3.14 -m pip install damegender[apis]
 
 To install mailing lists and repositories extra dependencies:
 
-    $ pip3 install damegender[mails_and_repositories]
+    $ python3.14 -m pip install damegender[mails_and_repositories]
 
 To install all possible dependencies
 
-    $ pip3 install damegender[all]
+    $ python3.14 -m pip install damegender[all]
+
+## Testing
+
+### python unit test
+    $ python3.14 -m pip install pytest
+    $ cd src/damegender
+    $ python3.14 -m pytest test
+
+### postinstall.py
+
+If you are having troubles with machine learning test, you can regenerate the .sav models:
+
+    $ python3.14 postinstall.py --allstuff
+
+### testing commands
+    $ cd sh/tests
+    $ ./basics.sh
+    $ ./apis.sh
+    $ ./extra.sh
+    $ ./mergeinterfiles.sh
+    $ ./toolkit.sh
+    
 
 ## Obtaining an api key
 
@@ -167,7 +191,7 @@ Português...
 
 # Beautiful Snakes
 
-![img](https://raw.githubusercontent.com/davidam/damegender/master/src/damegender/files/images/violet-snake3.png)
+![img](https://raw.githubusercontent.com/davidam/damegender/master/src/damegender/files/images/violet-snake.png)
 
 # Dame Music
 
