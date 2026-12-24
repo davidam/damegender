@@ -39,7 +39,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--ml', choices=['nltk', 'svc', 'sgd', 'gaussianNB',
                                      'multinomialNB', 'bernoulliNB',
                                      'forest', 'tree', 'mlp', 'adaboost'])
-parser.add_argument('--dataset', choices=['uk', 'us', 'uy'])
+# parser.add_argument('--dataset', choices=['uk', 'us', 'uy'])
 parser.add_argument('--nltk', default=False, action="store_true")
 parser.add_argument('--allstuff', default=False, action="store_true")
 args = parser.parse_args()
@@ -51,52 +51,52 @@ if (args.nltk):
 g = Gender()
 
 
-def create_file(dataset):
-    uspathmales = "files/names/names_us/usmales.csv"
-    uspathfemales = "files/names/names_us/usfemales.csv"
-    ukpathmales = "files/names/names_gb/ukmales.csv"
-    ukpathfemales = "files/names/names_gb/ukfemales.csv"
-    uypathmales = "files/names/names_uy/uymasculinos.csv"
-    uypathfemales = "files/names/names_uy/uyfemeninos.csv"
-    if (dataset == "us"):
-        pathmales = uspathmales
-        pathfemales = uspathfemales
-    elif (dataset == "uk"):
-        pathmales = ukpathmales
-        pathfemales = ukpathfemales
-    elif (dataset == "uy"):
-        print("inside")
-        pathmales = uypathmales
-        pathfemales = uypathfemales
+# def create_file(dataset):
+#     uspathmales = "files/names/names_us/usmales.csv"
+#     uspathfemales = "files/names/names_us/usfemales.csv"
+#     ukpathmales = "files/names/names_gb/ukmales.csv"
+#     ukpathfemales = "files/names/names_gb/ukfemales.csv"
+#     uypathmales = "files/names/names_uy/uymasculinos.csv"
+#     uypathfemales = "files/names/names_uy/uyfemeninos.csv"
+#     if (dataset == "us"):
+#         pathmales = uspathmales
+#         pathfemales = uspathfemales
+#     elif (dataset == "uk"):
+#         pathmales = ukpathmales
+#         pathfemales = ukpathfemales
+#     elif (dataset == "uy"):
+#         print("inside")
+#         pathmales = uypathmales
+#         pathfemales = uypathfemales
 
-    with open(pathmales) as csvfile:
-        print("males")
-        reader = csv.reader(csvfile, delimiter=',', quotechar='|')
-        next(reader, None)
-        males = []
-        females = []
-        unknowns = []
-        for row in reader:
-            print(row)
-            print(row[0])
-            dicc = g.name_frec(row[0], dataset=dataset)
-            print(dicc)
-            if (int(dicc['females']) > int(dicc['males'])):
-                females.append(row[0])
-            elif (int(dicc['females']) < int(dicc['males'])):
-                males.append(row[0])
-            else:
-                unknowns.append(row[0])
-        print(males)
-        print(females)
-        fo = open(pathmales, "w")
-        for m in males:
-            fo.write(m+"\n")
-        fo.close()
-        fo2 = open(pathfemales, "w")
-        for f in females:
-            fo2.write(f+"\n")
-        fo2.close()
+#     with open(pathmales) as csvfile:
+#         print("males")
+#         reader = csv.reader(csvfile, delimiter=',', quotechar='|')
+#         next(reader, None)
+#         males = []
+#         females = []
+#         unknowns = []
+#         for row in reader:
+#             print(row)
+#             print(row[0])
+#             dicc = g.name_frec(row[0], dataset=dataset)
+#             print(dicc)
+#             if (int(dicc['females']) > int(dicc['males'])):
+#                 females.append(row[0])
+#             elif (int(dicc['females']) < int(dicc['males'])):
+#                 males.append(row[0])
+#             else:
+#                 unknowns.append(row[0])
+#         print(males)
+#         print(females)
+#         fo = open(pathmales, "w")
+#         for m in males:
+#             fo.write(m+"\n")
+#         fo.close()
+#         fo2 = open(pathfemales, "w")
+#         for f in females:
+#             fo2.write(f+"\n")
+#         fo2.close()
 
 
 if (args.dataset):
@@ -138,8 +138,8 @@ if (args.allstuff):
     boolean1 = (yesornot == "Yes") or (yesornot == "yes")
     boolean1 = boolean1 or (yesornot == "Y") or (yesornot == "y")
     if (boolean1):
-        print("We are creating files/names/nam_dict_list.txt")
-        g.namdict2file()
+        # print("We are creating files/names/nam_dict_list.txt")
+        # g.namdict2file()
         print("We are creating .sav files data models in files/datamodels")
         print("This process take a long time, you can rest.")
         s = DameSexmachine()
@@ -151,20 +151,21 @@ if (args.allstuff):
         s.bernoulliNB()
         s.tree()
         s.mlp()
+        s.forest()
         print("This process has finished.")
         print("You have the models in files/datamodels/*.sav")
 
-        du = DameUtils()
+        # du = DameUtils()
 
-        print("Creating the file files/names/allnoundefined.csv")
-        with open('files/names/all.csv') as csvfile:
-            reader = csv.reader(csvfile, delimiter=',', quotechar='|')
-            filenou = open('files/names/allnoundefined.csv', 'w+')
-            for row in reader:
-                g = du.drop_quotes(row[4])
-                if ((g == "m") | (g == "f")):
-                    string1 = row[0] + ',' + row[1] + ',' + row[2] + ','
-                    string1 = string1 + row[3] + ',' + row[4]
-                    string1 = string1 + ',' + row[5] + '\n'
-                    filenou.write(string1)
-            filenou.close()
+        # print("Creating the file files/names/allnoundefined.csv")
+        # with open('files/names/all.csv') as csvfile:
+        #     reader = csv.reader(csvfile, delimiter=',', quotechar='|')
+        #     filenou = open('files/names/allnoundefined.csv', 'w+')
+        #     for row in reader:
+        #         g = du.drop_quotes(row[4])
+        #         if ((g == "m") | (g == "f")):
+        #             string1 = row[0] + ',' + row[1] + ',' + row[2] + ','
+        #             string1 = string1 + row[3] + ',' + row[4]
+        #             string1 = string1 + ',' + row[5] + '\n'
+        #             filenou.write(string1)
+        #     filenou.close()
