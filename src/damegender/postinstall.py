@@ -99,9 +99,9 @@ g = Gender()
 #         fo2.close()
 
 
-if (args.dataset):
-    print(args.dataset)
-    create_file(args.dataset)
+# if (args.dataset):
+#     print(args.dataset)
+#     create_file(args.dataset)
 
 if (args.ml):
     s = DameSexmachine()
