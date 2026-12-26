@@ -265,6 +265,13 @@ class TddInPythonExample(unittest.TestCase):
         self.assertEqual(g.males, 16)
         self.assertEqual(g.unknown, 2)
 
+    def test_dame_gender_inter2genderlist(self):
+        g = Gender()
+        gl = g.inter2genderlist(path="files/names/names_inter/interall+percentages20.csv", header=False)
+        self.assertEqual(gl,
+                          [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1])
+
+
 
     def test_dame_gender_features_list(self):
         g = Gender()

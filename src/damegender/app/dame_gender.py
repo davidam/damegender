@@ -1003,6 +1003,43 @@ class Gender(object):
         self.unknown = count_unknown
         return glist
 
+    def inter2genderlist(self, path, *args, **kwargs):
+        header = kwargs.get('header', True)
+        delimiter = kwargs.get('delimiter', ',')
+        glist = []
+        with open(path) as csvfile:
+            sexreader = csv.reader(csvfile, delimiter=delimiter, quotechar='"')
+            if header:
+                next(sexreader, None)
+            count_females = 0
+            count_males = 0
+
+            for row in sexreader:
+                try:
+                    percentage_males = float(row[2])
+                    percentage_females = float(row[3])
+                    num_males = (float(row[1]) * percentage_males) / 100
+                    num_females = (float(row[1]) * percentage_females) / 100
+                    if (num_males > num_females):
+                        # gender is male
+                        g = 1
+                        count_males = count_males + 1
+                    else:
+                        # gender is female
+                        count_females = count_females + 1
+                        g = 0
+                except IndexError:
+                    print("The method csv2gender_list has not row[%s]" %
+                          str(gender_column))
+                    print("To review that gender row is set in the input")
+                    os.kill(os.getpid(), signal.SIGUSR1)
+                glist.append(g)
+        self.females = count_females
+        self.males = count_males
+        return glist
+
+
+
     def pretty_gg_list(self, guessf, testf, *args, **kwargs):
         # print the gender list and the guess list
         # with a measure (e.g: accuracy)
