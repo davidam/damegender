@@ -110,7 +110,6 @@ class DameSexmachine(Gender):
 
     def classifier(self, locale='us'):
         # NLTK bayesian classifier
-
         labeled_names = []
 #        for name in names.words('male.txt'):
         for name in self.males_list(locale):
@@ -149,26 +148,45 @@ class DameSexmachine(Gender):
 
     def adaboost_load(self):
         # Uses the pickle library to read the file
-        # 'files/datamodels/adaboost_model.sav' andn
+        # 'files/datamodels/adaboost_model.sav' and
         # returns the saved model as a clf object
         pkl_file = open('files/datamodels/adaboost_model.sav', 'rb')
         clf = pickle.load(pkl_file)
         pkl_file.close()
         return clf
 
-    def svc(self):
-        # Scikit svc classifier
-        X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
-        y = self.csv2gender_list(path="files/names/allnoundefined+header.csv")
+    def svc_inter(self):
+        csv_path = 'files/names/names_inter/interall+percentages20.csv'
+        X = np.array(self.features_list(csv_path))
+        y = self.inter2genderlist(path=csv_path)
         clf = svm.SVC()
         clf.fit(X, y)
-        filename = 'files/datamodels/svc_model.sav'
+        filename = 'files/datamodels/svc_inter_model.sav'
         pickle.dump(clf, open(filename, 'wb'))
         return clf
 
-    def svc_load(self):
+    def svc_inter_load(self):
         # loads a support vector machine (SVC) classifier model
-        pkl_file = open('files/datamodels/svc_model.sav', 'rb')
+        pkl_file = open('files/datamodels/svc_inter_model.sav', 'rb')
+        clf = pickle.load(pkl_file)
+        pkl_file.close()
+        return clf
+
+    def svc_all(self):
+        csv_path = 'files/names/allnoundefined+header.csv'
+        # Scikit svc classifier
+        X = np.array(self.features_list(csv_path))
+        y = self.csv2gender_list(path=csv_path)
+
+        clf = svm.SVC()
+        clf.fit(X, y)
+        filename = 'files/datamodels/svc_all_model.sav'
+        pickle.dump(clf, open(filename, 'wb'))
+        return clf
+
+    def svc_all_load(self):
+        # loads a support vector machine (SVC) classifier model
+        pkl_file = open('files/datamodels/svc_all_model.sav', 'rb')
         clf = pickle.load(pkl_file)
         pkl_file.close()
         return clf
