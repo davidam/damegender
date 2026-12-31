@@ -156,7 +156,12 @@ class DameSexmachine(Gender):
         return clf
 
     def svc_inter(self):
+        # csv_path = 'files/names/names_inter/interall+percentages1000.csv'
+        # csv_path = 'files/names/names_inter/interall+percentages10000.csv'
+        # csv_path = 'files/names/names_inter/interall+percentages100000.csv'
         csv_path = 'files/names/names_inter/interall+percentages20.csv'
+        csv_path = 'files/sql/data.csv'
+        # csv_path = 'files/names/names_inter/interall.csv'
         X = np.array(self.features_list(csv_path))
         y = self.inter2genderlist(path=csv_path)
         clf = svm.SVC()
@@ -191,19 +196,41 @@ class DameSexmachine(Gender):
         pkl_file.close()
         return clf
 
-    def sgd(self):
+    def sgd_all(self):
         # classifies X (features list) and y (gender list)
         # using SGD and returns a model
         X = np.array(self.features_list(path="files/names/allnoundefined+header.csv"))
         y = self.csv2gender_list("files/names/allnoundefined+header.csv")
         clf = SGDClassifier(loss="hinge", penalty="l2", max_iter=500).fit(X, y)
-        filename = 'files/datamodels/sgd_model.sav'
+        filename = 'files/datamodels/sgd_all_model.sav'
         pickle.dump(clf, open(filename, 'wb'))
         return clf
 
-    def sgd_load(self):
+    def sgd_inter(self):
+        # classifies X (features list) and y (gender list)
+        # using SGD and returns a model
+        csv_path = 'files/names/names_inter/interall+percentages20.csv'
+        # csv_path = 'files/sql/data.csv'
+        X = np.array(self.features_list(path=csv_path))
+        y = self.inter2genderlist(path=csv_path)
+        clf = SGDClassifier(loss="hinge", penalty="l2", max_iter=5000000)
+        clf.fit(X,y)
+        filename = 'files/datamodels/sgd_inter_model.sav'
+        pickle.dump(clf, open(filename, 'wb'))
+        return clf
+
+    def sgd_inter_load(self):
         # loads a support vector machine (SGD) classifier model
-        pkl_file = open('files/datamodels/sgd_model.sav', 'rb')
+        #         pkl_file = open('files/datamodels/sgd_all_model.sav', 'rb')
+        pkl_file = open('files/datamodels/sgd_inter_model.sav', 'rb')
+        clf = pickle.load(pkl_file)
+        pkl_file.close()
+        return clf
+
+    def sgd_all_load(self):
+        # loads a support vector machine (SGD) classifier model
+        pkl_file = open('files/datamodels/sgd_all_model.sav', 'rb')
+        # pkl_file = open('files/datamodels/sgd_inter_model.sav', 'rb')
         clf = pickle.load(pkl_file)
         pkl_file.close()
         return clf
@@ -352,11 +379,11 @@ class DameSexmachine(Gender):
             if (ml == "nltk"):
                 guess = classifier.classify(self.features(name))
             elif (ml == "svc"):
-                m = self.svc_load()
+                m = self.svc_inter_load()
                 predicted = m.predict([vector])
                 guess = predicted[0]
             elif (ml == "sgd"):
-                m = self.sgd_load()
+                m = self.sgd_inter_load()
                 predicted = m.predict([vector])
                 guess = predicted[0]
             elif (ml == "gaussianNB"):
