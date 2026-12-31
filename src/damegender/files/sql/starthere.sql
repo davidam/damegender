@@ -20,13 +20,12 @@
 -- the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
 -- Boston, MA 02110-1301 USA,
 
-drop database damegender;
-create database if not exists damegender;
+CREATE DATABASE damegender CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 use damegender;
 
 CREATE TABLE Names (
     NameId int NOT NULL AUTO_INCREMENT,
-    NameEn varchar(255) UNIQUE NOT NULL,
+    NameEn varchar(255) NOT NULL,
     Frequency int NOT NULL,
     PercentageMales float NOT NULL,
     PercentageFemales float NOT NULL,
